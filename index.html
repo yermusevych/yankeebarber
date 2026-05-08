@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yankee Barbershop — Surrey, BC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0c0c0c;
+    --cream: #f7f2e8;
+    --gold: #c8922a;
+    --gold-light: #e8b84b;
+    --rust: #8b3a1a;
+    --mid: #3a3530;
+    --muted: #8a8178;
+    --border: rgba(200,146,42,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 135px; }
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 72px;
+    padding: 1rem 3rem;
+    background: #090808;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    transition: padding 0.35s, transform 0.35s;
+  }
+  nav.scrolled {
+    background: #090808;
+    padding: 0.8rem 3rem;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--cream); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(247,242,232,0.94);
+    text-decoration: none;
+    opacity: 1;
+    transition: opacity 0.2s, color 0.2s, text-shadow 0.2s;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus {
+    opacity: 1;
+    color: var(--gold);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  }
+  .nav-cta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.65rem 1.5rem;
+    cursor: pointer;
+    font-weight: 400;
+    border-radius: 999px;
+    box-shadow: 0 12px 24px rgba(200,146,42,0.18);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .nav-cta:focus { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  /* anchor offset for fixed nav */
+  section[id]::before,
+  #hero::before {
+    content: '';
+    display: block;
+    height: 120px;
+    margin-top: -120px;
+    visibility: hidden;
+  }
+  /* ── HAMBURGER ── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--cream); transition: 0.3s; }
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(200,146,42,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(200,146,42,0.04) 80px);
+  }
+  .hero-orb {
+    position: absolute; top: -120px; right: -80px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(139,58,26,0.18) 0%, transparent 70%);
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 40px; height: 1px; background: var(--gold);
+  }
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .hero-headline em { color: var(--gold); font-style: normal; }
+  .hero-sub {
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(247,242,232,0.3);
+    padding: 1rem 2.5rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 3rem;
+    display: flex; gap: 3rem; z-index: 1;
+  }
+  .stat { text-align: right; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+  /* ── SECTIONS ── */
+  section { padding: 7rem 3rem; scroll-margin-top: 135px; }
+  section[id] { scroll-margin-top: 135px; }
+  #hero { scroll-margin-top: 135px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::after { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  /* ── ABOUT ── */
+  #about { background: var(--ink); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-left .quote {
+    font-family: 'Crimson Pro', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.35;
+    color: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+  .about-right p {
+    font-size: 1.15rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(247,242,232,0.75);
+    margin-bottom: 1.5rem;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid var(--border);
+    padding: 0.6rem 1.2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+  }
+  .badge::before { content: '✦'; font-size: 0.5rem; }
+  /* ── SERVICES ── */
+  #services { background: #0a0908; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-top: 4rem;
+    max-width: 1200px;
+    margin-left: auto; margin-right: auto;
+  }
+  .service-card {
+    background: #0a0908;
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: #111009; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    opacity: 0.5;
+    margin-bottom: 1.2rem;
+  }
+  .service-name {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .service-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+  .service-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .service-price span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-left: 0.3rem;
+    vertical-align: middle;
+  }
+  /* ── TEAM ── */
+  #team { background: var(--ink); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    max-width: 1100px;
+    margin-left: auto; margin-right: auto;
+  }
+  .team-card {
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .team-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+  .team-avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    border: 2px solid var(--gold);
+  }
+  .team-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+  }
+  .team-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .team-specialty {
+    font-size: 1rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  /* ── REVIEWS ── */
+  #reviews { background: #0a0908; overflow: hidden; }
+  .reviews-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; max-width: 1200px; margin-left: auto; margin-right: auto;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .rating-badge {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .rating-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .rating-stars { display: flex; gap: 4px; margin-bottom: 0.3rem; }
+  .star { color: var(--gold); font-size: 1.1rem; }
+  .rating-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .reviews-track-wrap { overflow: hidden; max-width: 100%; }
+  .reviews-track {
+    display: flex;
+    gap: 1.5rem;
+    animation: slide 30s linear infinite;
+    width: max-content;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+  @keyframes slide {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .review-card {
+    background: var(--ink);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    width: 320px;
+    flex-shrink: 0;
+  }
+  .review-stars { display: flex; gap: 3px; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 1.05rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.65;
+    color: rgba(247,242,232,0.8);
+    margin-bottom: 1.2rem;
+  }
+  .review-author {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  /* ── MAP CONTAINER ── */
+  .map-container {
+    width: 100%; height: 300px;
+    margin-top: 1rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .map-container iframe {
+    width: 100%; height: 100%;
+    border: none;
+  }
+  /* ── FOOTER — FIX: position relative + z-index below nav ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    background: #070605;
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .footer-logo span { color: var(--cream); }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    opacity: 0.5;
+  }
+  /* ── DIVIDER ── */
+  .gold-rule {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 0 3rem;
+    opacity: 0.3;
+  }
+  .gold-rule::before, .gold-rule::after {
+    content: ''; flex: 1; height: 1px; background: var(--gold);
+  }
+  .gold-rule-glyph { color: var(--gold); font-size: 0.7rem; }
+  .nav-links a:focus,
+  .nav-cta:focus,
+  .btn-primary:focus,
+  .btn-ghost:focus,
+  .submit-btn:focus,
+  .hamburger:focus,
+  .mobile-close:focus,
+  .footer-links a:focus {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* Skip to main content link for accessibility */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 8px;
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 1000;
+    transition: top 0.3s;
+  }
+  .skip-link:focus { top: 6px; }
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Respect user's motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+    .reviews-track { animation: none; }
+  }
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; background: rgba(12,12,12,0.9); }
+    nav.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(12,12,12,0.98);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2.5rem; z-index: 200;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: var(--cream);
+      font-size: 1.8rem; cursor: pointer; z-index: 300;
+      padding: 10px; transition: color 0.2s;
+    }
+    .mobile-close:hover { color: var(--gold); }
+    #hero { padding: 6rem 1.5rem 7rem; }
+    .hero-stats { position: static; display: flex; gap: 2rem; margin-top: 3rem; }
+    .stat { text-align: left; }
+    section { padding: 6rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .team-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    .gold-rule { margin: 0 1.5rem; }
+    .reviews-header { margin-bottom: 2.5rem; }
+    .map-container { height: 250px; }
+  }
+
+  /* ── TABLET ── */
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    nav { padding: 1.2rem 2rem; }
+    nav.scrolled { padding: 0.8rem 2rem; }
+    section { padding: 6rem 2rem; }
+    .about-grid { gap: 4rem; }
+    .hero-stats { right: 2rem; }
+  }
+
+  /* ── LARGE SCREENS ── */
+  @media (min-width: 1400px) {
+    nav { padding: 1.2rem 4rem; }
+    nav.scrolled { padding: 0.8rem 4rem; }
+    section { padding: 8rem 4rem; }
+    .hero-stats { right: 4rem; }
+    .about-grid { max-width: 1400px; gap: 8rem; }
+    .services-grid { max-width: 1400px; }
+    .team-grid { max-width: 1400px; }
+
+    .reviews-header { max-width: 1400px; }
+    .gold-rule { margin: 0 4rem; }
+    footer { padding: 3rem 4rem; }
+  }
+
+  /* ── ULTRA-WIDE SCREENS ── */
+  @media (min-width: 1800px) {
+    .hero-orb { width: 800px; height: 800px; top: -200px; right: -200px; }
+    .hero-content { max-width: 1200px; }
+    .about-grid { max-width: 1600px; }
+    .services-grid { max-width: 1600px; }
+    .team-grid { max-width: 1600px; }
+
+    .reviews-header { max-width: 1600px; }
+  }
+
+  /* ── SMALL MOBILE ── */
+  @media (max-width: 480px) {
+    nav { padding: 1rem; }
+    nav.scrolled { padding: 0.7rem; }
+    #hero { padding: 5rem 1rem 6rem; }
+    .hero-headline { font-size: clamp(4rem, 15vw, 8rem); }
+    .hero-sub { font-size: 1.1rem; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+    section { padding: 4rem 1rem; }
+    .section-title { font-size: clamp(2.2rem, 8vw, 3.5rem); }
+    .about-grid { gap: 2rem; }
+    .contact-grid { gap: 2rem; }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .stat { text-align: center; }
+    .mobile-menu { gap: 2rem; }
+    .mobile-menu a { font-size: 2rem; }
+    .footer-links { flex-direction: column; gap: 1rem; align-items: flex-start; }
+    footer { padding: 2rem 1rem; }
+    .gold-rule { margin: 0 1rem; }
+  }
+
+  /* ── TOUCH DEVICES ── */
+  @media (hover: none) and (pointer: coarse) {
+    .nav-links a:hover { opacity: 0.75; }
+    .nav-cta:hover { background: var(--gold); }
+    .btn-primary:hover { background: var(--gold); transform: none; }
+    .btn-ghost:hover { border-color: rgba(247,242,232,0.3); color: var(--cream); }
+    .service-card:hover { background: #0a0908; }
+    .service-card:hover::after { transform: scaleX(0); }
+    .team-card:hover { border-color: var(--border); transform: none; }
+    .footer-links a:hover { color: var(--muted); }
+  }
+
+  /* ── HIGH DPI SCREENS ── */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .hero-bg {
+      background:
+        repeating-linear-gradient(0deg, transparent, transparent 158px, rgba(200,146,42,0.04) 160px),
+        repeating-linear-gradient(90deg, transparent, transparent 158px, rgba(200,146,42,0.04) 160px);
+    }
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    body { background: white !important; color: black !important; }
+    nav, .mobile-menu, .hero-bg, .hero-orb, .hero-stats, .gold-rule, footer { display: none !important; }
+    section { padding: 2rem 0 !important; page-break-inside: avoid; }
+    .section-title { color: black !important; }
+    .btn-primary, .btn-ghost, .submit-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#hero" class="skip-link">Skip to main content</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Yankee<span>Barber</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:7788856501" class="nav-cta">Call to Book</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#team" onclick="closeMobile()">Team</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:7788856501" style="color: var(--gold);">(778) 885-6501</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow reveal">Est. in Surrey, BC</p>
+    <h1 class="hero-headline reveal reveal-delay-1">The <em>Art</em><br>of the Cut</h1>
+    <p class="hero-sub reveal reveal-delay-2">Precision fades. Clean edges. A welcome that makes you feel like a regular from day one.</p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="tel:7788856501" class="btn-primary">Book Now — (778) 885-6501</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+  <div class="hero-stats reveal">
+    <div class="stat">
+      <div class="stat-num">5.0</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">41+</div>
+      <div class="stat-label">Reviews</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3+</div>
+      <div class="stat-label">Years Trusted</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"><span class="gold-rule-glyph">✦</span></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <p class="section-label">Our Story</p>
+      <blockquote class="quote">"More than just a haircut — it's a great social experience."</blockquote>
+      <div class="badge">8430 128 St, Surrey, BC</div>
+    </div>
+    <div class="about-right reveal reveal-delay-1">
+      <div class="section-title">Where Craft<br>Meets Character</div>
+      <p>At Yankee Barbershop, every client walks in as a stranger and leaves as a regular. Tucked in Surrey, BC, we've spent years building a reputation for sharp fades, clean finishes, and the kind of warm welcome that keeps people coming back.</p>
+      <p>Our barbers take the time to understand your style, your face shape, and what you're going for — then execute it with precision and care. Hygienic tools, a welcoming atmosphere, and honest craftsmanship. That's the Yankee standard.</p>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"><span class="gold-rule-glyph">✦</span></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1200px; margin: 0 auto;">
+    <p class="section-label reveal">What We Offer</p>
+    <div class="section-title reveal reveal-delay-1">Our Services</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-name">Classic Cut</div>
+      <div class="service-desc">A timeless haircut tailored to your style and face shape. Clean, sharp, always on point.</div>
+      <div class="service-price">$25<span>& up</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-name">Fade & Taper</div>
+      <div class="service-desc">Precision fade work — skin fade, low fade, mid, or high. Blended to perfection every time.</div>
+      <div class="service-price">$30<span>& up</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-name">Beard Trim & Shape</div>
+      <div class="service-desc">Expert beard shaping that complements your features. Clean lines, defined contours.</div>
+      <div class="service-price">$15<span>& up</span></div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-name">Hot Towel Shave</div>
+      <div class="service-desc">The full traditional experience. Warm towel, straight razor, and a finish so smooth you'll feel it.</div>
+      <div class="service-price">$35<span>& up</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">05</div>
+      <div class="service-name">Kids Cut</div>
+      <div class="service-desc">Patient, friendly service for the little ones. Clean cuts they'll be proud to show off at school.</div>
+      <div class="service-price">$18<span>& up</span></div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">06</div>
+      <div class="service-name">Full Service Package</div>
+      <div class="service-desc">The works — haircut, fade, beard, and hot towel shave. The ultimate grooming experience.</div>
+      <div class="service-price">$60<span>& up</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"><span class="gold-rule-glyph">✦</span></div>
+
+<!-- TEAM -->
+<section id="team">
+  <div style="text-align:center; max-width:600px; margin: 0 auto;">
+    <p class="section-label reveal" style="justify-content:center;">The Craftsmen</p>
+    <div class="section-title reveal reveal-delay-1">Meet the Team</div>
+    <p class="reveal reveal-delay-2" style="font-size:1.1rem; font-weight:300; font-style:italic; color:var(--muted); margin-bottom:0;">Skilled barbers who take pride in every single cut.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar" style="background: linear-gradient(135deg, #c8922a, #8b3a1a);">SK</div>
+      <div class="team-name">Sukh</div>
+      <div class="team-title">Master Barber</div>
+      <div class="team-specialty">Renowned for his precision fades, expert beard shaping, and patient, attentive approach. A customer favourite for years.</div>
+    </div>
+    <div class="team-card reveal reveal-delay-1">
+      <div class="team-avatar" style="background: linear-gradient(135deg, #8b3a1a, #5a2410);">AN</div>
+      <div class="team-name">Ansh</div>
+      <div class="team-title">Senior Barber</div>
+      <div class="team-specialty">Known for clean cuts, eyebrow precision, and a friendly chair-side manner. Great work every visit.</div>
+    </div>
+    <div class="team-card reveal reveal-delay-2">
+      <div class="team-avatar" style="background: linear-gradient(135deg, #4a3a20, #c8922a);">YB</div>
+      <div class="team-name">The Team</div>
+      <div class="team-title">Yankee Barbers</div>
+      <div class="team-specialty">A crew united by craft and care. Professional, humble, and dedicated to making every client look their best.</div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"><span class="gold-rule-glyph">✦</span></div>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <p class="section-label reveal">What Clients Say</p>
+      <div class="section-title reveal reveal-delay-1">Real Reviews</div>
+    </div>
+    <div class="rating-badge reveal">
+      <div class="rating-num">5.0</div>
+      <div>
+        <div class="rating-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <div class="rating-count">41 Google Reviews</div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track" id="reviewTrack">
+      <!-- cards inserted by JS -->
+    </div>
+  </div>
+</section>
+
+<div class="gold-rule"><span class="gold-rule-glyph">✦</span></div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Yankee<span>Barber</span></div>
+  <p class="footer-copy">© 2025 Yankee Barbershop · Surrey, BC</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  document.getElementById('hamburger').onclick = () => document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('mobileClose').onclick = () => document.getElementById('mobileMenu').classList.remove('open');
+
+  // Close mobile menu when clicking on links
+  document.querySelectorAll('.mobile-menu a').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Review carousel data
+  const reviews = [
+    { text: "One of the best beard trims I've had. Sukh did an amazing job — very skilled, professional, and attentive to every detail.", author: "Gurkaran Kooner" },
+    { text: "Got one of the cleanest haircuts I've had in a long time. The fade was sharp, attention to detail was on point, and the overall experience was great.", author: "Gurjot Singh" },
+    { text: "I've been coming to them for almost 3 years. Always happy. I recommend everyone.", author: "Kulbir Singh" },
+    { text: "From the second I walked in, I received a warm welcome that made me feel like a regular. The atmosphere is incredibly inviting.", author: "Secundera Singh" },
+    { text: "Excellent service and very professional. Great attention to detail, clean work, and a welcoming atmosphere. Highly recommend.", author: "Angrej Singh" },
+    { text: "He is very professional, patient, and pays great attention to detail. He understood exactly the style I wanted and delivered a clean, sharp fade.", author: "Manpreet Singh" },
+    { text: "Sukh is very nice and professional barber. Best Barber Shop in town.", author: "Gagan Singhal" },
+    { text: "Coming here for almost 3 years now. Best barbers in town. Very clean and hygienic tools.", author: "Danny Dhadda" },
+    { text: "Did an excellent job with the haircut — very professional and offered great advice tailored to my face shape.", author: "Anuj Singh" },
+    { text: "One of the best saloon in whole town with excellent service and low charges. Sukha paji is very good and polite.", author: "Tanish Garg" },
+  ];
+
+  const track = document.getElementById('reviewTrack');
+  const allReviews = [...reviews, ...reviews]; // duplicate for infinite loop
+  allReviews.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML = `
+      <div class="review-stars">${'★'.repeat(5).split('').map(s => `<span style="color:var(--gold);font-size:0.9rem;">${s}</span>`).join('')}</div>
+      <p class="review-text">"${r.text}"</p>
+      <p class="review-author">${r.author}</p>
+    `;
+    track.appendChild(card);
+  });
+</script>
+</body>
+</html>
